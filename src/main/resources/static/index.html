@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DonateHub | Give What Matters</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">♥</div>
+
+            <div>
+                <h2>Donate<span>Hub</span></h2>
+                <small>Give What Matters</small>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">MENU</div>
+
+
+        <nav>
+
+            <button class="nav-link active" data-page="dashboard">
+                <span>⌂</span>
+                Dashboard
+            </button>
+
+            <button class="nav-link" data-page="drives">
+                <span>◈</span>
+                Donation Drives
+            </button>
+
+            <button class="nav-link" data-page="donors">
+                <span>♙</span>
+                Donors
+            </button>
+
+            <button class="nav-link" data-page="items">
+                <span>▣</span>
+                Donated Items
+            </button>
+
+            <button class="nav-link" data-page="recipients">
+                <span>♧</span>
+                Recipients
+            </button>
+
+            <button class="nav-link" data-page="distributions">
+                <span>⇢</span>
+                Distributions
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="impact-mini">
+
+                <div class="impact-heart">♥</div>
+
+                <strong>Make an Impact</strong>
+
+                <p>
+                    Every book and cloth you donate
+                    can create a meaningful change.
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <div class="breadcrumb">
+                    DONATEHUB /
+                    <span id="breadcrumbPage">Dashboard</span>
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button class="icon-button">
+                    ⌕
+                </button>
+
+                <button class="icon-button notification">
+                    ♧
+                    <i></i>
+                </button>
+
+
+                <div class="profile">
+
+                    <div class="avatar">
+                        S
+                    </div>
+
+                    <div>
+                        <strong>Srihaa</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <span class="arrow">⌄</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <!-- =====================================================
+                 DASHBOARD
+                 ===================================================== -->
+
+            <section id="dashboard" class="page active-page">
+
+
+                <div class="welcome">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            ✦ YOUR IMPACT DASHBOARD
+                        </span>
+
+                        <h1>
+                            Give things a
+                            <span>second life.</span>
+                        </h1>
+
+                        <p>
+                            Manage donations, connect donors with
+                            recipients, and turn unused items into
+                            meaningful impact.
+                        </p>
+
+
+                        <div class="welcome-buttons">
+
+                            <button
+                                    class="primary-btn"
+                                    onclick="showPage('drives'); openDriveForm()">
+
+                                + Start a Drive
+
+                            </button>
+
+
+                            <button
+                                    class="secondary-btn"
+                                    onclick="showPage('items')">
+
+                                View Donations →
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="hero-art">
+
+                        <div class="floating-card card-one">
+                            👕
+                            <span>Clothes</span>
+                        </div>
+
+                        <div class="floating-card card-two">
+                            📚
+                            <span>Books</span>
+                        </div>
+
+                        <div class="circle-art">
+                            ♥
+                        </div>
+
+                        <div class="floating-card card-three">
+                            ✦
+                            <span>Make an impact</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats">
+
+                    <div class="stat-card purple">
+
+                        <div class="stat-top">
+                            <span class="stat-icon">◈</span>
+                            <span class="trend">Live</span>
+                        </div>
+
+                        <strong id="driveCount">0</strong>
+
+                        <span>Donation Drives</span>
+
+                    </div>
+
+
+                    <div class="stat-card orange">
+
+                        <div class="stat-top">
+                            <span class="stat-icon">♙</span>
+                            <span class="trend">Active</span>
+                        </div>
+
+                        <strong id="donorCount">0</strong>
+
+                        <span>Generous Donors</span>
+
+                    </div>
+
+
+                    <div class="stat-card blue">
+
+                        <div class="stat-top">
+                            <span class="stat-icon">▣</span>
+                            <span class="trend">Collected</span>
+                        </div>
+
+                        <strong id="itemCount">0</strong>
+
+                        <span>Items Donated</span>
+
+                    </div>
+
+
+                    <div class="stat-card green">
+
+                        <div class="stat-top">
+                            <span class="stat-icon">♥</span>
+                            <span class="trend">Reached</span>
+                        </div>
+
+                        <strong id="distributionCount">0</strong>
+
+                        <span>Items Distributed</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD PANELS -->
+
+                <div class="dashboard-grid">
+
+
+                    <div class="panel drive-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    FEATURED
+                                </span>
+
+                                <h2>
+                                    Active Donation Drive
+                                </h2>
+
+                            </div>
+
+
+                            <button
+                                    onclick="showPage('drives')"
+                                    class="text-button">
+
+                                View all →
+
+                            </button>
+
+                        </div>
+
+
+                        <div
+                                id="dashboardDrives"
+                                class="drive-list">
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <div class="panel quick-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+
+                                <span class="panel-label">
+                                    SHORTCUTS
+                                </span>
+
+                                <h2>
+                                    Quick Actions
+                                </h2>
+
+                            </div>
+
+                        </div>
+
+
+                        <button
+                                class="quick-action"
+                                onclick="showPage('drives'); openDriveForm()">
+
+                            <div class="quick-icon purple-bg">
+                                ◈
+                            </div>
+
+                            <div>
+                                <strong>Create Drive</strong>
+                                <small>
+                                    Start a new donation campaign
+                                </small>
+                            </div>
+
+                            <span>→</span>
+
+                        </button>
+
+
+                        <button
+                                class="quick-action"
+                                onclick="showPage('donors')">
+
+                            <div class="quick-icon orange-bg">
+                                ♙
+                            </div>
+
+                            <div>
+                                <strong>Add Donor</strong>
+                                <small>
+                                    Register a generous donor
+                                </small>
+                            </div>
+
+                            <span>→</span>
+
+                        </button>
+
+
+                        <button
+                                class="quick-action"
+                                onclick="showPage('items')">
+
+                            <div class="quick-icon blue-bg">
+                                ▣
+                            </div>
+
+                            <div>
+                                <strong>Record Donation</strong>
+                                <small>
+                                    Add books or clothes
+                                </small>
+                            </div>
+
+                            <span>→</span>
+
+                        </button>
+
+
+                        <button
+                                class="quick-action"
+                                onclick="showPage('distributions')">
+
+                            <div class="quick-icon green-bg">
+                                ⇢
+                            </div>
+
+                            <div>
+                                <strong>Distribute Item</strong>
+                                <small>
+                                    Connect items to recipients
+                                </small>
+                            </div>
+
+                            <span>→</span>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- IMPACT -->
+
+                <div class="impact-banner">
+
+                    <div class="impact-symbol">
+                        ♥
+                    </div>
+
+                    <div>
+
+                        <span>
+                            THE POWER OF GIVING
+                        </span>
+
+                        <h2>
+                            One donation can become
+                            <em>someone's new beginning.</em>
+                        </h2>
+
+                    </div>
+
+                    <div class="impact-decoration">
+                        ✦ ✦ ✦
+                    </div>
+
+                </div>
+
+
+                <!-- DASHBOARD RECENT DATA -->
+
+                <div class="dashboard-crud-grid">
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="panel-label">
+                                    RECENT
+                                </span>
+
+                                <h2>
+                                    Recent Donors
+                                </h2>
+                            </div>
+
+                            <button
+                                    class="text-button"
+                                    onclick="showPage('donors')">
+
+                                Manage →
+
+                            </button>
+
+                        </div>
+
+                        <div id="dashboardDonors"></div>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <span class="panel-label">
+                                    RECENT
+                                </span>
+
+                                <h2>
+                                    Recent Donations
+                                </h2>
+                            </div>
+
+                            <button
+                                    class="text-button"
+                                    onclick="showPage('items')">
+
+                                Manage →
+
+                            </button>
+
+                        </div>
+
+                        <div id="dashboardItems"></div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 DONATION DRIVES
+                 ===================================================== -->
+
+            <section id="drives" class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            CAMPAIGNS
+                        </span>
+
+                        <h1>
+                            Donation Drives
+                        </h1>
+
+                        <p>
+                            Create and manage your community
+                            donation campaigns.
+                        </p>
+
+                    </div>
+
+
+                    <button
+                            class="primary-btn"
+                            onclick="openDriveForm()">
+
+                        + New Drive
+
+                    </button>
+
+                </div>
+
+
+                <!-- INSERT -->
+
+                <div
+                        id="driveForm"
+                        class="form-card hidden">
+
+                    <div class="form-title">
+
+                        <div>
+
+                            <span class="panel-label">
+                                NEW CAMPAIGN
+                            </span>
+
+                            <h2>
+                                Create Donation Drive
+                            </h2>
+
+                        </div>
+
+
+                        <button
+                                class="close-btn"
+                                onclick="closeDriveForm()">
+
+                            ×
+
+                        </button>
+
+                    </div>
+
+
+                    <form id="driveFormElement">
+
+                        <input
+                                type="hidden"
+                                id="editDriveId">
+
+
+                        <div class="form-grid">
+
+                            <div class="input-group">
+
+                                <label>
+                                    Drive Name
+                                </label>
+
+                                <input
+                                        id="driveName"
+                                        placeholder="Eg. Back to School Drive"
+                                        required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Start Date
+                                </label>
+
+                                <input
+                                        id="driveStart"
+                                        type="date"
+                                        required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    End Date
+                                </label>
+
+                                <input
+                                        id="driveEnd"
+                                        type="date"
+                                        required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    onclick="closeDriveForm()">
+
+                                Cancel
+
+                            </button>
+
+
+                            <button
+                                    id="driveSubmitBtn"
+                                    class="primary-btn">
+
+                                Create Drive
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- VIEW / EDIT / DELETE -->
+
+                <div
+                        id="drivesGrid"
+                        class="cards-grid">
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 DONORS
+                 ===================================================== -->
+
+            <section id="donors" class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            COMMUNITY
+                        </span>
+
+                        <h1>
+                            Our Donors
+                        </h1>
+
+                        <p>
+                            People making a difference through giving.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSERT -->
+
+                <div class="form-card">
+
+                    <div class="form-title">
+
+                        <div>
+
+                            <span class="panel-label">
+                                NEW DONOR
+                            </span>
+
+                            <h2>
+                                Add a Donor
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="donorForm">
+
+                        <input
+                                type="hidden"
+                                id="editDonorId">
+
+
+                        <div class="inline-form">
+
+                            <div class="input-group">
+
+                                <label>
+                                    Donor Name
+                                </label>
+
+                                <input
+                                        id="donorName"
+                                        placeholder="Enter donor name"
+                                        required>
+
+                            </div>
+
+
+                            <button
+                                    id="donorSubmitBtn"
+                                    class="primary-btn">
+
+                                Add Donor
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div
+                        id="donorsGrid"
+                        class="cards-grid">
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 DONATED ITEMS
+                 ===================================================== -->
+
+            <section id="items" class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            DONATIONS
+                        </span>
+
+                        <h1>
+                            Donated Items
+                        </h1>
+
+                        <p>
+                            Track every book and piece of clothing donated.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSERT / UPDATE -->
+
+                <div class="form-card">
+
+                    <div class="form-title">
+
+                        <div>
+
+                            <span class="panel-label">
+                                RECORD DONATION
+                            </span>
+
+                            <h2 id="itemFormTitle">
+                                Add Donated Item
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="itemForm">
+
+                        <input
+                                type="hidden"
+                                id="editItemId">
+
+
+                        <div class="form-grid">
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Category
+                                </label>
+
+                                <select
+                                        id="itemCategory"
+                                        required>
+
+                                    <option value="">
+                                        Select category
+                                    </option>
+
+                                    <option value="BOOKS">
+                                        📚 Books
+                                    </option>
+
+                                    <option value="CLOTHES">
+                                        👕 Clothes
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Condition
+                                </label>
+
+                                <select
+                                        id="itemCondition"
+                                        required>
+
+                                    <option value="">
+                                        Select condition
+                                    </option>
+
+                                    <option value="NEW">
+                                        New
+                                    </option>
+
+                                    <option value="GOOD">
+                                        Good
+                                    </option>
+
+                                    <option value="WORN">
+                                        Worn
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Donation Drive
+                                </label>
+
+                                <select
+                                        id="itemDrive"
+                                        required>
+
+                                    <option value="">
+                                        Select drive
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Donor
+                                </label>
+
+                                <select
+                                        id="itemDonor"
+                                        required>
+
+                                    <option value="">
+                                        Select donor
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    onclick="resetItemForm()">
+
+                                Clear
+
+                            </button>
+
+
+                            <button
+                                    id="itemSubmitBtn"
+                                    class="primary-btn">
+
+                                Add Donation
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div
+                        id="itemsGrid"
+                        class="cards-grid">
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 RECIPIENTS
+                 ===================================================== -->
+
+            <section id="recipients" class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            COMMUNITY
+                        </span>
+
+                        <h1>
+                            Recipients
+                        </h1>
+
+                        <p>
+                            People and communities receiving
+                            donated items.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSERT -->
+
+                <div class="form-card">
+
+                    <div class="form-title">
+
+                        <div>
+
+                            <span class="panel-label">
+                                NEW RECIPIENT
+                            </span>
+
+                            <h2>
+                                Add Recipient
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="recipientForm">
+
+                        <input
+                                type="hidden"
+                                id="editRecipientId">
+
+
+                        <div class="form-grid">
+
+                            <div class="input-group">
+
+                                <label>
+                                    Name
+                                </label>
+
+                                <input
+                                        id="recipientName"
+                                        placeholder="Recipient name"
+                                        required>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Address
+                                </label>
+
+                                <input
+                                        id="recipientAddress"
+                                        placeholder="City / Address"
+                                        required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    onclick="resetRecipientForm()">
+
+                                Clear
+
+                            </button>
+
+
+                            <button
+                                    id="recipientSubmitBtn"
+                                    class="primary-btn">
+
+                                Add Recipient
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div
+                        id="recipientsGrid"
+                        class="cards-grid">
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================================================
+                 DISTRIBUTIONS
+                 ===================================================== -->
+
+            <section id="distributions" class="page">
+
+
+                <div class="page-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            IMPACT
+                        </span>
+
+                        <h1>
+                            Distributions
+                        </h1>
+
+                        <p>
+                            See where donated items have reached.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- INSERT / UPDATE -->
+
+                <div class="form-card">
+
+                    <div class="form-title">
+
+                        <div>
+
+                            <span class="panel-label">
+                                COMPLETE A DONATION
+                            </span>
+
+                            <h2>
+                                Distribute Item
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="distributionForm">
+
+                        <input
+                                type="hidden"
+                                id="editDistributionId">
+
+
+                        <div class="form-grid">
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Donated Item
+                                </label>
+
+                                <select
+                                        id="distributionItem"
+                                        required>
+
+                                    <option value="">
+                                        Select item
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Recipient
+                                </label>
+
+                                <select
+                                        id="distributionRecipient"
+                                        required>
+
+                                    <option value="">
+                                        Select recipient
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="input-group">
+
+                                <label>
+                                    Distribution Date
+                                </label>
+
+                                <input
+                                        id="distributionDate"
+                                        type="date"
+                                        required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-actions">
+
+                            <button
+                                    type="button"
+                                    class="secondary-btn"
+                                    onclick="resetDistributionForm()">
+
+                                Clear
+
+                            </button>
+
+
+                            <button
+                                    id="distributionSubmitBtn"
+                                    class="primary-btn">
+
+                                Complete Distribution
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <div
+                        id="distributionsGrid"
+                        class="cards-grid">
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- =========================================================
+     EDIT / DELETE MODAL
+     ========================================================= -->
+
+<div
+        id="modalOverlay"
+        class="modal-overlay hidden">
+
+    <div class="confirm-modal">
+
+        <button
+                class="modal-close"
+                onclick="closeModal()">
+
+            ×
+
+        </button>
+
+
+        <div
+                id="modalIcon"
+                class="modal-icon">
+
+            !
+
+        </div>
+
+
+        <h2 id="modalTitle">
+            Confirm Action
+        </h2>
+
+
+        <p id="modalMessage">
+            Are you sure?
+        </p>
+
+
+        <div class="modal-actions">
+
+            <button
+                    class="secondary-btn"
+                    onclick="closeModal()">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                    id="modalConfirmBtn"
+                    class="danger-btn">
+
+                Delete
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="/script.js"></script>
+
+</body>
+</html>
